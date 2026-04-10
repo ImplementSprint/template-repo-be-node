@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="26" failures="0" errors="0" time="4.225">
+  <testsuite name="AppService" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="1.649" tests="1">
+    <testcase classname="AppService returns the service metadata" name="AppService returns the service metadata" time="0.014">
+    </testcase>
+  </testsuite>
+  <testsuite name="corsOptions" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="1.696" tests="3">
+    <testcase classname="corsOptions allows request when origin is in whitelist" name="corsOptions allows request when origin is in whitelist" time="0.025">
+    </testcase>
+    <testcase classname="corsOptions rejects request when origin is not in whitelist" name="corsOptions rejects request when origin is not in whitelist" time="0">
+    </testcase>
+    <testcase classname="corsOptions allows non-browser requests without origin header" name="corsOptions allows non-browser requests without origin header" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="correlationIdMiddleware" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="1.718" tests="3">
+    <testcase classname="correlationIdMiddleware uses the incoming header when valid" name="correlationIdMiddleware uses the incoming header when valid" time="0.012">
+    </testcase>
+    <testcase classname="correlationIdMiddleware generates a fallback id when the header is missing" name="correlationIdMiddleware generates a fallback id when the header is missing" time="0.001">
+    </testcase>
+    <testcase classname="correlationIdMiddleware sanitizes header values before setting response headers" name="correlationIdMiddleware sanitizes header values before setting response headers" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="HealthService" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="1.761" tests="3">
+    <testcase classname="HealthService returns ok when both checks pass" name="HealthService returns ok when both checks pass" time="0.017">
+    </testcase>
+    <testcase classname="HealthService returns degraded when one check fails" name="HealthService returns degraded when one check fails" time="0.008">
+    </testcase>
+    <testcase classname="HealthService returns error when both checks fail" name="HealthService returns error when both checks fail" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="errorHandlerMiddleware" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="1.816" tests="3">
+    <testcase classname="errorHandlerMiddleware returns 500 for unknown errors" name="errorHandlerMiddleware returns 500 for unknown errors" time="0.048">
+    </testcase>
+    <testcase classname="errorHandlerMiddleware uses provided statusCode for handled errors" name="errorHandlerMiddleware uses provided statusCode for handled errors" time="0.001">
+    </testcase>
+    <testcase classname="errorHandlerMiddleware includes correlationId in the response envelope" name="errorHandlerMiddleware includes correlationId in the response envelope" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="SupabaseService" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="1.839" tests="5">
+    <testcase classname="SupabaseService returns null client when env is missing" name="SupabaseService returns null client when env is missing" time="0.011">
+    </testcase>
+    <testcase classname="SupabaseService returns false for ping when client is unavailable" name="SupabaseService returns false for ping when client is unavailable" time="0.001">
+    </testcase>
+    <testcase classname="SupabaseService initializes a client when env vars are present" name="SupabaseService initializes a client when env vars are present" time="0.008">
+    </testcase>
+    <testcase classname="SupabaseService returns true for ping when listUsers succeeds" name="SupabaseService returns true for ping when listUsers succeeds" time="0.002">
+    </testcase>
+    <testcase classname="SupabaseService returns false for ping when listUsers throws" name="SupabaseService returns false for ping when listUsers throws" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="ApiCenterSdkService" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="1.947" tests="4">
+    <testcase classname="ApiCenterSdkService returns false for ping when base URL is not configured" name="ApiCenterSdkService returns false for ping when base URL is not configured" time="0.014">
+    </testcase>
+    <testcase classname="ApiCenterSdkService throws on get when base URL is missing" name="ApiCenterSdkService throws on get when base URL is missing" time="0.019">
+    </testcase>
+    <testcase classname="ApiCenterSdkService returns data and correlation id on get" name="ApiCenterSdkService returns data and correlation id on get" time="0.004">
+    </testcase>
+    <testcase classname="ApiCenterSdkService returns false when ping request fails" name="ApiCenterSdkService returns false when ping request fails" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="createApp" errors="0" failures="0" skipped="0" timestamp="2026-04-10T06:02:49" time="2.589" tests="4">
+    <testcase classname="createApp returns service metadata from /api/v1" name="createApp returns service metadata from /api/v1" time="0.067">
+    </testcase>
+    <testcase classname="createApp returns ok health payload when dependencies pass" name="createApp returns ok health payload when dependencies pass" time="0.016">
+    </testcase>
+    <testcase classname="createApp returns 503 health payload when dependencies fail" name="createApp returns 503 health payload when dependencies fail" time="0.013">
+    </testcase>
+    <testcase classname="createApp returns structured 500 envelope when route handler throws" name="createApp returns structured 500 envelope when route handler throws" time="0.042">
+    </testcase>
+  </testsuite>
+</testsuites>

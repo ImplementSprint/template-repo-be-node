@@ -1,0 +1,18 @@
+# Replit configuration — pre-production preview only (test branch)
+# This environment is NOT used for UAT or production.
+# UAT and production run on Kubernetes.
+
+modules = ["nodejs-22"]
+
+run = "npm run build && npm run start:prod"
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "cloudrun"
+run = ["sh", "-c", "npm run build && npm run start:prod"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
